@@ -52,7 +52,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 - **WORK-1: Smallest change.** Change only what the task needs (P-1: KISS, P-2: YAGNI, P-8: Iterative development).
 - **WORK-2: One task, one PR.** One issue, branch and PR per task. Split bigger work into sub-issues (P-8: Iterative development).
 - **WORK-3: One agent per area.** One agent per folder or system at a time. Close threads once merged.
-- **WORK-4: Review first.** A review lists findings and changes nothing until the user picks.
+- **WORK-4: Review first.** A review lists findings in two groups, blocking first, then improvements. It changes nothing until the user picks.
 - **WORK-5: Conflicts stop work.** If a request conflicts with the design doc, stop and ask whether to update the doc first.
 - **WORK-6: Efficiency.** Minimize compute, bandwidth and size. Ship only what is used.
 - **WORK-7: Style.** Follow the project's existing style: visual, code and copy. Where it is missing or doesn't cover a case, stop and ask the user to define it, then record it in the design doc (DOC-1: One design doc, P-3: DRY).
@@ -84,7 +84,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 - **TEST-5: Every variant.** Visual tests run in every theme or mode. A variant-specific bug gets a regression test.
 - **TEST-6: Hidden test data.** Data from test runs is hidden from real users.
 - **TEST-7: One entry point.** Project scripts are the only entry point, and setup works on a fresh clone.
-- **TEST-8: Adversarial review.** Before a PR is ready, a sub-agent tries to break the change. It gets no shared context beyond the commit reference (with git) and looks for bugs, missed requirements, security and rule violations. Required for security, data or public-interface changes and large diffs. Otherwise the author self-reviews against these rules.
+- **TEST-8: Adversarial review.** Before a PR is ready, a sub-agent tries to break the change. It gets no shared context beyond the commit reference (with git) and looks for bugs, missed requirements, security and rule violations, reported as in WORK-4: Review first. Required for security, data or public-interface changes and large diffs. Otherwise the author self-reviews against these rules.
 
 ## 8. Architecture
 
