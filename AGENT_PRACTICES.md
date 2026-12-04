@@ -29,22 +29,17 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 
 ## 2. Principles
 
-These apply to everything: code, docs, systems and process. Other rules build on them.
+Follow these well-known principles by their standard definitions. They apply to code, docs, systems and process. Extensions add to a definition and never replace it.
 
-### Core design and code
-
-- **P-1: KISS (Keep It Simple, Stupid).** Pick the simplest solution that solves the problem. Complexity slows down debugging and onboarding.
-- **P-2: YAGNI (You Aren't Gonna Need It).** Don't build features or abstractions for hypothetical future needs. Add them when a real requirement shows up.
-- **P-3: DRY (Don't Repeat Yourself).** Every piece of knowledge has a single, unambiguous, authoritative representation, so changes don't get missed. Reference it instead of repeating it. Don't over-abstract code that only looks similar by coincidence.
-- **P-4: Separation of concerns and modularity.** Break a system into focused pieces with clear boundaries so changing one part doesn't ripple through everything else.
-- **P-5: Low coupling, high cohesion.** Keep components independent of each other's internals, and group closely related tasks inside each component.
-- **P-6: SOLID.** Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation and Dependency Inversion, so classes and modules are easier to extend and maintain.
-
-### System and delivery
-
-- **P-7: Fail fast.** Catch bad inputs, invalid states and configuration errors early and loudly, before corrupted data drifts deeper into the system.
-- **P-8: Iterate incrementally.** Ship small, working slices and validate them early, not one big-bang build.
-- **P-9: Design for change.** Assume requirements, traffic and team size will shift. Decide on evidence and real trade-offs, not rigid dogma.
+- **P-1: KISS.** Extension: fewest dependencies, readable by a beginner.
+- **P-2: YAGNI.**
+- **P-3: DRY.** Extension: applies to docs and steering files too. Don't abstract code that is only similar by coincidence.
+- **P-4: Separation of concerns.** Extension: reusable systems are a pure core plus adapters.
+- **P-5: Low coupling, high cohesion.**
+- **P-6: SOLID.**
+- **P-7: Fail fast.**
+- **P-8: Iterative and incremental development.**
+- **P-9: Design for change.** Extension: decide on evidence and real trade-offs, not dogma.
 
 ---
 
@@ -55,7 +50,7 @@ These apply to everything: code, docs, systems and process. Other rules build on
 - **WORK-3: One agent per area.** One agent per folder or system at a time. Close threads once merged.
 - **WORK-4: Review before changing.** A review lists findings and changes nothing until the user picks.
 - **WORK-5: Conflicts stop work.** If a request conflicts with the design doc, stop and ask whether to update the doc first.
-- **WORK-6: Keep parity.** A feature added to one interface goes into all of them (see CODE-3).
+- **WORK-6: Keep parity.** A feature added to one interface goes into all of them (see CODE-2).
 - **WORK-7: Be resource efficient.** Minimize compute, bandwidth and size. Ship only what is used.
 
 ## 4. Docs and writing
@@ -63,7 +58,7 @@ These apply to everything: code, docs, systems and process. Other rules build on
 - **DOC-1: One source of truth.** One design doc defines the project.
 - **DOC-2: Docs travel with changes.** Docs affected by a change are updated in the same PR.
 - **DOC-3: Current facts only.** Docs and steering files state what is true now: no names, dates or history. Git holds the history.
-- **DOC-4: Write minimal.** Applies P-1 and P-3 to all text and code: less means fewer bugs and flaws. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
+- **DOC-4: Write minimal.** Extends P-1 and P-3 to all text: less means fewer bugs and flaws. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
 
 ## 5. Git and pull requests
 
@@ -88,8 +83,7 @@ These apply to everything: code, docs, systems and process. Other rules build on
 ## 7. Architecture
 
 - **CODE-1: Tuning in config.** Tunable values live in config files, overridable by environment variables.
-- **CODE-2: Pure core.** Reusable systems are a pure core plus adapters (P-4, P-5).
-- **CODE-3: One engine, many UIs.** With more than one UI, the engine and the commands (what users can do) are shared. Each UI defines only presentation and input bindings, so all UIs have the same features (P-3, P-4).
+- **CODE-2: One engine, many UIs.** With more than one UI, the engine and the commands (what users can do) are shared. Each UI defines only presentation and input bindings, so all UIs have the same features (P-3, P-4).
 
 ## 8. UI
 
