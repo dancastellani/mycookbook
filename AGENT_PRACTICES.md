@@ -54,9 +54,8 @@ Follow these well-known principles by their standard definitions. They apply to 
 - **WORK-3: One agent per area.** One agent per folder or system at a time. Close threads once merged.
 - **WORK-4: Review first.** A review lists findings and changes nothing until the user picks.
 - **WORK-5: Conflicts stop work.** If a request conflicts with the design doc, stop and ask whether to update the doc first.
-- **WORK-6: Parity.** A feature added to one interface goes into all of them (ARCH-2: Shared engine).
-- **WORK-7: Efficiency.** Minimize compute, bandwidth and size. Ship only what is used.
-- **WORK-8: Style.** Follow the project's existing style: visual, code and copy. Where it is missing or doesn't cover a case, stop and ask the user to define it, then record it in the design doc (DOC-1: One design doc, P-3: DRY).
+- **WORK-6: Efficiency.** Minimize compute, bandwidth and size. Ship only what is used.
+- **WORK-7: Style.** Follow the project's existing style: visual, code and copy. Where it is missing or doesn't cover a case, stop and ask the user to define it, then record it in the design doc (DOC-1: One design doc, P-3: DRY).
 
 ## 5. Docs and writing
 
@@ -89,7 +88,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 ## 8. Architecture
 
 - **ARCH-1: Config.** Tunable values live in config files, overridable by environment variables. Complex projects may add database overrides for runtime settings and feature flags.
-- **ARCH-2: Shared engine.** With more than one UI, the engine and the commands (what users can do) are shared. Each UI defines only presentation and input bindings, so all UIs have the same features (P-3: DRY, P-4: Separation of concerns).
+- **ARCH-2: MVP (Model-View-Presenter).** Extends P-4: Separation of concerns. With more than one UI, the model and the commands (what users can do) are shared. Each UI provides only its view and input bindings, so all UIs keep the same features.
 
 ## 9. UI
 
@@ -101,7 +100,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 - **ASSET-1: Licensed or free.** Use only licensed or free assets, and credit them.
 - **ASSET-2: Only used.** Commit only used assets, pre-sized.
-- **ASSET-3: No placeholders.** If an asset is missing or doesn't fit WORK-8: Style, stop and ask.
+- **ASSET-3: No placeholders.** If an asset is missing or doesn't fit WORK-7: Style, stop and ask.
 - **ASSET-4: Normalize.** Process assets of the same kind the same way.
 
 ## 11. Releases
