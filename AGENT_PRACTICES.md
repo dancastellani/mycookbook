@@ -98,7 +98,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 ## 10. Assets
 
-- **ASSET-1: Licensed.** Use only licensed assets and credit them.
+- **ASSET-1: Licensed or free.** Use only licensed or free assets, and credit them.
 - **ASSET-2: Only used.** Commit only used assets, pre-sized.
 - **ASSET-3: No placeholders.** If an asset is missing or off-style, stop and ask.
 - **ASSET-4: Normalize.** Process assets of the same kind the same way.
