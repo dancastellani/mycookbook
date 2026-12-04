@@ -29,7 +29,7 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 
 ## 2. How to work
 
-- **WORK-1: Smallest change.** Simplest code, fewest dependencies, no speculative abstractions. A beginner can read it.
+- **WORK-1: Smallest change.** Change only what the task needs (see CODE-4, CODE-5).
 - **WORK-2: One task, one unit.** One issue, branch and PR per task. Split bigger work into sub-issues.
 - **WORK-3: One agent per area.** One agent per folder or system at a time. Close threads once merged.
 - **WORK-4: Review before changing.** A review lists findings and changes nothing until the user picks.
@@ -43,7 +43,7 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 - **DOC-2: Docs travel with changes.** Docs affected by a change are updated in the same PR.
 - **DOC-3: Current facts only.** Docs and steering files state what is true now: no names, dates or history. Git holds the history.
 - **DOC-4: Write minimal.** Less text and code means fewer bugs and flaws. Applies to all text and code. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
-- **DOC-5: DRY (Don't Repeat Yourself).** Every piece of knowledge, in code or docs, has a single, unambiguous, authoritative representation. Reference it instead of repeating it (see DOC-4 for why).
+- **DOC-5: DRY (Don't Repeat Yourself).** Every piece of knowledge, in code or docs, has a single, unambiguous, authoritative representation. Reference it instead of repeating it, so changes aren't missed (see also DOC-4). Don't merge code that only looks similar by coincidence.
 
 ## 4. Git and pull requests
 
@@ -65,36 +65,45 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 - **TEST-6: Hide test data.** Data from test runs is hidden from real users.
 - **TEST-7: One entry point.** Project scripts are the only entry point, and setup works on a fresh clone.
 
-## 6. Code and architecture
+## 6. Design and code principles
 
 - **CODE-1: Tuning in config.** Tunable values live in config files, overridable by environment variables.
-- **CODE-2: Pure core.** Reusable systems are a pure core plus adapters.
+- **CODE-2: Separation of concerns.** Split the system into focused modules with clear boundaries, so a change doesn't ripple. Keep coupling low (no reliance on another module's internals) and cohesion high (related work stays together). Reusable systems are a pure core plus adapters.
 - **CODE-3: One engine, many UIs.** With more than one UI, the engine and the commands (what users can do) are shared. Each UI defines only presentation and input bindings, so all UIs have the same features.
+- **CODE-4: KISS (Keep It Simple, Stupid).** Pick the simplest solution that solves the problem, with the fewest dependencies. A beginner can read it. Complexity slows debugging and onboarding.
+- **CODE-5: YAGNI (You Aren't Gonna Need It).** No features or abstractions for hypothetical needs. Add them when a real requirement appears.
+- **CODE-6: SOLID.** Classes and modules follow Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation and Dependency Inversion.
+- **CODE-7: Fail fast.** Reject bad input, invalid state and bad configuration early and loudly, before bad data spreads.
 
-## 7. UI
+## 7. Delivery
+
+- **DEL-1: Iterate incrementally.** Ship small, working slices and validate each early. No big-bang builds.
+- **DEL-2: Design for change.** Assume requirements, load and team will change. Decide on evidence and trade-offs, not dogma.
+
+## 8. UI
 
 - **UI-1: Mobile first.** Mobile wins conflicts with desktop.
 - **UI-2: Only what works.** Show no UI for features that don't work yet.
 - **UI-3: Agreed names.** Users see only the agreed product names and copy.
 
-## 8. Assets
+## 9. Assets
 
 - **ASSET-1: Licensed and credited.** Use only licensed assets and credit them.
 - **ASSET-2: Only what's used.** Commit only used assets, pre-sized.
 - **ASSET-3: No improvised placeholders.** If an asset is missing or off-style, stop and ask.
 - **ASSET-4: Normalize.** Process assets of the same kind the same way.
 
-## 9. Releases
+## 10. Releases
 
 - **REL-1: Release only when asked.** No tags, releases or deploys unless asked.
 - **REL-2: Changelog per release.** One entry per release, not per task.
 - **REL-3: Flag manual steps.** State any step needed outside the repo in the PR and the reply.
 
-## 10. GitHub
+## 11. GitHub
 
 - **GH-1: Sign comments.** Mark every comment as written by an AI assistant.
 - **GH-2: Stay in your repos.** Never post on other people's repositories.
 
-## 11. Decisions
+## 12. Decisions
 
 - **DEC-1: Priority order.** Weigh options by security, UX, cost, maintenance, then scaling. Recommend one.
