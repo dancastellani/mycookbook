@@ -1,6 +1,6 @@
 # Agent Practices
 
-Shared rules for coding agents, defined in [AGENT_PRACTICES.md](AGENT_PRACTICES.md). Install them in a project to make every agent follow them.
+Lightweight personal AI standards to bootstrap projects and streamline development. The rules for coding agents are in [AGENT_PRACTICES.md](AGENT_PRACTICES.md). Install them in a project to make every agent follow them.
 
 ## Install in a project
 
