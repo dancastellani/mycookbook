@@ -13,7 +13,7 @@ Shared rules that every coding agent (Claude Code or any other) follows in every
 
 ### SEC-1: Never store secrets in a repository
 
-Never write a credential, key or secret into any file that is, or could be, committed. This covers API keys, tokens, OAuth secrets, passwords, connection strings with passwords, private keys and certificates, cloud credentials and service-account files, signing/session/encryption secrets, and `.env` files with real values. It applies to code, config, tests, fixtures, docs, notebooks, scripts, commit messages, PR descriptions and comments. Clearly fake placeholders (`YOUR_API_KEY_HERE`) are fine.
+Never write a credential, key or secret into any file that is, or could be, committed. This covers API keys, tokens, OAuth secrets, passwords, connection strings with passwords, private keys and certificates, cloud credentials and service-account files, signing/session/encryption secrets, and `.env` files with real values. It applies to code, config, tests, fixtures, docs, notebooks, scripts, commit messages, PR descriptions and comments. Obviously fake placeholders (`YOUR_API_KEY_HERE`) are fine.
 
 **Stop and ask** when you would need to store a secret, find one already in the repo or its history, are asked to commit one, or are unsure whether a value is a secret. Suggest options such as an environment variable, the platform's secret store, a git-ignored file with a committed `.example` template, or rotating an exposed secret.
 
@@ -46,6 +46,7 @@ Prefer designs that don't need secrets in CI or in third-party services. When on
 - **DOC-1: One source of truth.** One design doc defines how the project works. Keep it DRY: each rule is defined once and referenced elsewhere.
 - **DOC-2: Docs travel with changes.** User-facing docs, screenshots, architecture docs and the feature's design notes are updated in the same PR as the change.
 - **DOC-3: Current facts only.** Docs and steering files (CLAUDE.md, AGENTS.md, this file) state only what is true now. No personal names, no dates, and no history such as "previously", "decided on" or "X said Y". When a decision changes, rewrite the rule; git holds the history.
+- **DOC-4: Write minimal.** Applies to docs, code, comments, commit messages and PR text. Say it once, in as few words as it takes. No filler or repetition, no weasel words ("very", "really", "basically", "arguably"), no em dashes, and no hyperbole ("powerful", "seamless", "robust", "blazing fast"). Code follows the same rule: no dead code, no comments that restate the code.
 
 ## 4. Git and pull requests
 
@@ -95,7 +96,7 @@ Prefer designs that don't need secrets in CI or in third-party services. When on
 
 - **REL-1: No releases unless asked.** Don't publish tags or releases unless asked. Deploys are manual unless the project says otherwise.
 - **REL-2: Changelog per release.** Add a changelog entry once per release, not per task.
-- **REL-3: Flag manual steps.** When a change needs a manual step outside the repo (a database migration run by hand, a dashboard setting), say so clearly in the PR and the reply.
+- **REL-3: Flag manual steps.** When a change needs a manual step outside the repo (a database migration run by hand, a dashboard setting), say so in the PR and the reply.
 
 ## 10. GitHub etiquette
 
