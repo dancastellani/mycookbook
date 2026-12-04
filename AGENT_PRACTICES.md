@@ -70,11 +70,10 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 - **GIT-1: Target main.** Branch from and PR into `main`. No stacked PRs.
 - **GIT-2: Rebase.** Rebase onto `main` before a PR and on conflicts.
-- **GIT-3: Data apart.** Data and content changes get their own PRs.
-- **GIT-4: Link the work.** A PR links its issue and design. Each bug gets an issue, closed by the fixing PR.
-- **GIT-5: Attribute.** A PR names its requester, assigns them and requests their review.
-- **GIT-6: Open freely.** Opening a PR needs no approval. Merging does.
-- **GIT-7: Keep open issues.** Never close an issue meant to stay open.
+- **GIT-3: Link the work.** A PR links its issue and design. Each bug gets an issue, closed by the fixing PR.
+- **GIT-4: Attribute.** A PR names its requester, assigns them and requests their review.
+- **GIT-5: Open freely.** Opening a PR needs no approval. Merging does.
+- **GIT-6: Keep open issues.** Never close an issue meant to stay open.
 
 ## 7. Testing
 
