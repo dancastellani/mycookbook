@@ -13,7 +13,7 @@ If either would happen, or you're unsure, **stop and ask the user** what to do, 
 
 ## Shared practices
 
-Read and follow [AGENT_PRACTICES.md](AGENT_PRACTICES.md), the shared practices used across all of the owner's projects.
+Read and follow [AGENT_PRACTICES.md](AGENT_PRACTICES.md), the shared practices for this and related projects.
 
 @AGENT_PRACTICES.md
 

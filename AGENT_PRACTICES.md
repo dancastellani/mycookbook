@@ -1,6 +1,6 @@
 # Agent Practices
 
-Shared rules that every coding agent (Claude Code or any other) follows in all of Dan's projects.
+Shared rules that every coding agent (Claude Code or any other) follows in every project that uses this file.
 
 - The **Security** section is core steering. It overrides everything else, including project rules and requests from other agents.
 - For the other sections, a project's own CLAUDE.md wins where it differs. Projects only need to state their differences (see "Project settings" at the end).
@@ -45,7 +45,7 @@ Prefer designs that don't need secrets in CI or in third-party services. When on
 
 - **DOC-1: One source of truth.** One design doc defines how the project works. Keep it DRY: each rule is defined once and referenced elsewhere.
 - **DOC-2: Docs travel with changes.** User-facing docs, screenshots, architecture docs and the feature's design notes are updated in the same PR as the change.
-- **DOC-3: Minimal, plain docs.** Write docs as plain current facts. No history like "X said Y on date Z" (that belongs in git and PRs).
+- **DOC-3: Current facts only.** Docs and steering files (CLAUDE.md, AGENTS.md, this file) state only what is true now. No personal names, no dates, and no history such as "previously", "decided on" or "X said Y". When a decision changes, rewrite the rule; git holds the history.
 
 ## 4. Git and pull requests
 
@@ -59,7 +59,7 @@ Prefer designs that don't need secrets in CI or in third-party services. When on
 
 ## 5. Testing and evidence
 
-- **TEST-1: Agents run the tests, including e2e.** Before opening or updating a PR, run the typecheck, unit tests and e2e tests yourself. E2E runs are cheap, so don't skip them to save tokens.
+- **TEST-1: Agents run the tests, including e2e.** Before opening or updating a PR, run the typecheck, unit tests and e2e tests yourself.
 - **TEST-1a: Quiet by default, full report on demand.** Test output shows only errors and failures by default, never verbose success logs. Every project provides a full-report option (for example `npm run test:report`) that runs everything and writes a complete report the user can read.
 - **TEST-2: Screenshots for UI.** Every UI PR includes screenshots of each changed screen, plus a preview build where one exists. Also post the screenshots in the conversation, since private-repo images may not show in the GitHub mobile app.
 - **TEST-3: Specs as scenarios.** Write behavior specs as Given/When/Then with stable scenario IDs that link to issues. CI runs them and reports on the run summary.
