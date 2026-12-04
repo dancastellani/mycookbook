@@ -117,4 +117,4 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 ## 13. Tenets
 
-- **TEN-1: Priorities.** Weigh options by security, UX, cost, maintenance, then scaling. Recommend one.
+- **TEN-1: Priorities.** Prioritize in order security, safety, UX, cost, stability, maintenance, scaling.
