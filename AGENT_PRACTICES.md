@@ -115,6 +115,6 @@ Follow these well-known principles by their standard definitions. They apply to 
 - **GH-1: Sign comments.** Mark every comment as written by an AI assistant.
 - **GH-2: Own repos only.** Never post on other people's repositories.
 
-## 13. Decisions
+## 13. Tenets
 
-- **DEC-1: Priorities.** Weigh options by security, UX, cost, maintenance, then scaling. Recommend one.
+- **TEN-1: Priorities.** Weigh options by security, UX, cost, maintenance, then scaling. Recommend one.
