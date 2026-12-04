@@ -2,6 +2,8 @@
 
 Rules every coding agent follows in projects that use this file.
 
+> Source: https://github.com/dancastellani/mycookbook. Edit this file only there. Copies in other repos are overwritten on update, so put project changes in that project's CLAUDE.md.
+
 - Sections 1 and 2 are core steering and override everything else.
 - Elsewhere, the project's CLAUDE.md wins where it differs. It states only the project's stack, commands, design doc location and rule changes.
 - Rule IDs are permanent. Add new rules at the end of their section.
