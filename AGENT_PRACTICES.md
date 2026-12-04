@@ -38,7 +38,7 @@ Prefer designs that don't need secrets in CI or in third-party services. When on
 - **WORK-3: One agent per area.** Only one agent thread works in a given folder or system at a time. Use short-lived threads, and close them once their work is merged.
 - **WORK-4: Reviews before changes.** A read-only review lists its findings first and changes nothing until the user picks what to fix.
 - **WORK-5: Stop and ask on conflicts.** If a request conflicts with the project's design doc or an earlier decision, stop and ask whether to update the doc first.
-- **WORK-6: Keep parity.** A feature added to one interface (web, mobile, CLI, etc.) is added to the others too. Settings they share live in one neutral file.
+- **WORK-6: Keep parity.** A feature added to one interface (web, mobile, CLI, etc.) is added to the others too. Settings they share live in one neutral file. See CODE-3 for how to structure this.
 - **WORK-7: Be resource efficient.** Keep CPU, memory, bandwidth and download size small. Ship only what is used.
 
 ## 3. Source of truth and docs
@@ -59,7 +59,8 @@ Prefer designs that don't need secrets in CI or in third-party services. When on
 
 ## 5. Testing and evidence
 
-- **TEST-1: Test what you touched.** While working, run the typecheck and tests for the touched system only, showing failures only. The full suite runs in CI or at release.
+- **TEST-1: Agents run the tests, including e2e.** Before opening or updating a PR, run the typecheck, unit tests and e2e tests yourself. E2E runs are cheap, so don't skip them to save tokens.
+- **TEST-1a: Quiet by default, full report on demand.** Test output shows only errors and failures by default, never verbose success logs. Every project provides a full-report option (for example `npm run test:report`) that runs everything and writes a complete report the user can read.
 - **TEST-2: Screenshots for UI.** Every UI PR includes screenshots of each changed screen, plus a preview build where one exists. Also post the screenshots in the conversation, since private-repo images may not show in the GitHub mobile app.
 - **TEST-3: Specs as scenarios.** Write behavior specs as Given/When/Then with stable scenario IDs that link to issues. CI runs them and reports on the run summary.
 - **TEST-4: Regression tests.** A bug that only shows in one theme, platform or mode gets a regression test, and visual tests run under every theme.
@@ -70,6 +71,12 @@ Prefer designs that don't need secrets in CI or in third-party services. When on
 
 - **CODE-1: Tuning in config, not code.** Tunable values live in config files (one per system, keys prefixed by the file name), and environment variables override them.
 - **CODE-2: Reusable systems.** Structure reusable systems as a pure core plus adapters, data and hooks.
+- **CODE-3: One engine, many UIs.** When a product has more than one UI (for example mobile and browser), keep three layers separate:
+  - **Engine:** the core logic (game rules, state, domain behavior). One engine, shared by every UI, with no UI code in it.
+  - **Commands:** the set of actions a user can take (move, buy, save). Defined once, next to the engine, and the same for every UI.
+  - **Presentation and input:** each UI decides how things look and which inputs (touch, keys, clicks) trigger each command. This is the only UI-specific layer.
+
+  Every UI exposes the same features and the same commands, so parity holds by construction. A new feature goes into the engine and commands first, then gets wired into every UI's presentation.
 
 ## 7. UI and product
 
@@ -107,7 +114,7 @@ Each project's CLAUDE.md should state only what is specific to it, for example:
 
 - Stack, test and build commands, where the design doc lives
 - Whether work needs an approved issue before starting
-- When e2e tests run (every PR or release only) and where (cloud or local)
+- Test commands, including the full-report option, and where e2e tests can run (cloud or local)
 - Whether the UI is mobile-first, the art style, and the asset pipeline
 - Deploy target, deploy frequency, and any manual ops steps
 - Which model threads and coordinators use
