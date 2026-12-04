@@ -3,7 +3,7 @@
 Rules every coding agent follows in projects that use this file.
 
 - **Security** is core steering and overrides everything else.
-- Elsewhere, the project's CLAUDE.md wins where it differs. Projects state only their differences.
+- Elsewhere, the project's CLAUDE.md wins where it differs. It states only the project's stack, commands, design doc location and rule changes.
 - Rule IDs are permanent. Add new rules at the end of their section.
 - **Stop and ask** means: say what you found, where, which rule triggered, and the options. Wait for the user's decision on that part and continue unrelated work.
 
@@ -39,10 +39,11 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 
 ## 3. Docs and writing
 
-- **DOC-1: One source of truth.** One design doc defines the project. Each rule is defined once.
+- **DOC-1: One source of truth.** One design doc defines the project.
 - **DOC-2: Docs travel with changes.** Docs affected by a change are updated in the same PR.
 - **DOC-3: Current facts only.** Docs and steering files state what is true now: no names, dates or history. Git holds the history.
 - **DOC-4: Write minimal.** Applies to all text and code. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
+- **DOC-5: Define once, reference elsewhere.** Every definition (rule, value, doc, code) exists in one place. Elsewhere, reference it instead of repeating it.
 
 ## 4. Git and pull requests
 
@@ -97,9 +98,3 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 ## 11. Decisions
 
 - **DEC-1: Priority order.** Weigh options by security, UX, cost, maintenance, then scaling. Recommend one.
-
----
-
-## Project settings
-
-A project's CLAUDE.md states only what is specific to it: stack, commands, where the design doc lives, and any rule it changes.
