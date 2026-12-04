@@ -107,7 +107,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 ## 11. Releases
 
 - **REL-1: Release on request.** No tags, releases or deploys unless asked.
-- **REL-2: Changelog per release.** One entry per release, not per task.
+- **REL-2: Changelog per release.** One entry per release, not per task. Describe the user benefit, not the technical change.
 - **REL-3: Manual steps.** State any step needed outside the repo in the PR and the reply.
 
 ## 12. GitHub
