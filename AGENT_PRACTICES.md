@@ -88,7 +88,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 ## 8. Architecture
 
-- **CODE-1: Config.** Tunable values live in config files, overridable by environment variables.
+- **CODE-1: Config.** Tunable values live in config files, overridable by environment variables. Complex projects may add database overrides for runtime settings and feature flags.
 - **CODE-2: Shared engine.** With more than one UI, the engine and the commands (what users can do) are shared. Each UI defines only presentation and input bindings, so all UIs have the same features (P-3: DRY, P-4: Separation of concerns).
 
 ## 9. UI
