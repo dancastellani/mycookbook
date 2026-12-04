@@ -42,8 +42,8 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 - **DOC-1: One source of truth.** One design doc defines the project.
 - **DOC-2: Docs travel with changes.** Docs affected by a change are updated in the same PR.
 - **DOC-3: Current facts only.** Docs and steering files state what is true now: no names, dates or history. Git holds the history.
-- **DOC-4: Write minimal.** Applies to all text and code. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
-- **DOC-5: DRY (Don't Repeat Yourself).** Every piece of knowledge, in code or docs, has a single, unambiguous, authoritative representation. Reference it instead of repeating it.
+- **DOC-4: Write minimal.** Less text and code means fewer bugs and flaws. Applies to all text and code. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
+- **DOC-5: DRY (Don't Repeat Yourself).** Every piece of knowledge, in code or docs, has a single, unambiguous, authoritative representation. Reference it instead of repeating it (see DOC-4 for why).
 
 ## 4. Git and pull requests
 
