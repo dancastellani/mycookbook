@@ -56,6 +56,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 - **WORK-5: Conflicts stop work.** If a request conflicts with the design doc, stop and ask whether to update the doc first.
 - **WORK-6: Parity.** A feature added to one interface goes into all of them (CODE-2: Shared engine).
 - **WORK-7: Efficiency.** Minimize compute, bandwidth and size. Ship only what is used.
+- **WORK-8: Style.** Follow the project's existing style: visual, code and copy. Where it is missing or doesn't cover a case, stop and ask the user to define it, then record it in the design doc (DOC-1: One design doc, P-3: DRY).
 
 ## 5. Docs and writing
 
@@ -100,7 +101,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 - **ASSET-1: Licensed or free.** Use only licensed or free assets, and credit them.
 - **ASSET-2: Only used.** Commit only used assets, pre-sized.
-- **ASSET-3: No placeholders.** If an asset is missing or off-style, stop and ask.
+- **ASSET-3: No placeholders.** If an asset is missing or doesn't fit WORK-8: Style, stop and ask.
 - **ASSET-4: Normalize.** Process assets of the same kind the same way.
 
 ## 11. Releases
