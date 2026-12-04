@@ -1,0 +1,7 @@
+# Local secrets and environment files (see CLAUDE.md, SEC-1)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
