@@ -63,6 +63,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 - **DOC-2: Docs with changes.** Docs affected by a change are updated in the same PR.
 - **DOC-3: Current facts.** Docs and steering files state what is true now: no names, dates or history. Git holds the history.
 - **DOC-4: Write minimal.** Extends P-1: KISS and P-3: DRY to all text: less means fewer bugs and flaws. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
+- **DOC-5: Technical, top-down.** Use technical writing style: precise, plain, active voice. Present top-down: conclusion first, then details. Extends DOC-4: Write minimal.
 
 ## 6. Git and pull requests
 
