@@ -74,7 +74,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 - **GIT-4: Attribute.** A PR names its requester, assigns them and requests their review.
 - **GIT-5: Open freely.** Opening a PR needs no approval. Merging does.
 - **GIT-6: Keep open issues.** Never close an issue meant to stay open.
-- **GIT-7: Summary first.** Every commit message and PR description starts with a summary of the change in the fewest words possible (20 words max), then details if needed (DOC-5: Technical, top-down).
+- **GIT-7: Summary first.** A commit message is a summary of the change, 20 words max. A PR description starts with that summary, then details (DOC-5: Technical, top-down).
 
 ## 7. Testing
 
