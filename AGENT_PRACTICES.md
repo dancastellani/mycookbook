@@ -27,25 +27,45 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 
 ---
 
-## 2. How to work
+## 2. Principles
 
-- **WORK-1: Smallest change.** Change only what the task needs (see CODE-4, CODE-5).
-- **WORK-2: One task, one unit.** One issue, branch and PR per task. Split bigger work into sub-issues.
+These apply to everything: code, docs, systems and process. Other rules build on them.
+
+### Core design and code
+
+- **P-1: KISS (Keep It Simple, Stupid).** Pick the simplest solution that solves the problem. Complexity slows down debugging and onboarding.
+- **P-2: YAGNI (You Aren't Gonna Need It).** Don't build features or abstractions for hypothetical future needs. Add them when a real requirement shows up.
+- **P-3: DRY (Don't Repeat Yourself).** Every piece of knowledge has a single, unambiguous, authoritative representation, so changes don't get missed. Reference it instead of repeating it. Don't over-abstract code that only looks similar by coincidence.
+- **P-4: Separation of concerns and modularity.** Break a system into focused pieces with clear boundaries so changing one part doesn't ripple through everything else.
+- **P-5: Low coupling, high cohesion.** Keep components independent of each other's internals, and group closely related tasks inside each component.
+- **P-6: SOLID.** Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation and Dependency Inversion, so classes and modules are easier to extend and maintain.
+
+### System and delivery
+
+- **P-7: Fail fast.** Catch bad inputs, invalid states and configuration errors early and loudly, before corrupted data drifts deeper into the system.
+- **P-8: Iterate incrementally.** Ship small, working slices and validate them early, not one big-bang build.
+- **P-9: Design for change.** Assume requirements, traffic and team size will shift. Decide on evidence and real trade-offs, not rigid dogma.
+
+---
+
+## 3. How to work
+
+- **WORK-1: Smallest change.** Change only what the task needs (P-1, P-2, P-8).
+- **WORK-2: One task, one unit.** One issue, branch and PR per task. Split bigger work into sub-issues (P-8).
 - **WORK-3: One agent per area.** One agent per folder or system at a time. Close threads once merged.
 - **WORK-4: Review before changing.** A review lists findings and changes nothing until the user picks.
 - **WORK-5: Conflicts stop work.** If a request conflicts with the design doc, stop and ask whether to update the doc first.
 - **WORK-6: Keep parity.** A feature added to one interface goes into all of them (see CODE-3).
 - **WORK-7: Be resource efficient.** Minimize compute, bandwidth and size. Ship only what is used.
 
-## 3. Docs and writing
+## 4. Docs and writing
 
 - **DOC-1: One source of truth.** One design doc defines the project.
 - **DOC-2: Docs travel with changes.** Docs affected by a change are updated in the same PR.
 - **DOC-3: Current facts only.** Docs and steering files state what is true now: no names, dates or history. Git holds the history.
-- **DOC-4: Write minimal.** Less text and code means fewer bugs and flaws. Applies to all text and code. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
-- **DOC-5: DRY (Don't Repeat Yourself).** Every piece of knowledge, in code or docs, has a single, unambiguous, authoritative representation. Reference it instead of repeating it, so changes aren't missed (see also DOC-4). Don't merge code that only looks similar by coincidence.
+- **DOC-4: Write minimal.** Applies P-1 and P-3 to all text and code: less means fewer bugs and flaws. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
 
-## 4. Git and pull requests
+## 5. Git and pull requests
 
 - **GIT-1: Target main.** Branch from and PR into `main`. No stacked PRs.
 - **GIT-2: Rebase.** Rebase onto `main` before a PR and on conflicts.
@@ -55,7 +75,7 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 - **GIT-6: Open freely, merge on approval.** Opening a PR needs no approval. Merging does.
 - **GIT-7: Respect open-by-design issues.** Never close an issue meant to stay open.
 
-## 5. Testing
+## 6. Testing
 
 - **TEST-1: Agents run all tests.** Run typecheck, unit and e2e tests before opening or updating a PR.
 - **TEST-2: Quiet by default.** Output shows only failures. Each project has a full-report command.
@@ -65,20 +85,11 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 - **TEST-6: Hide test data.** Data from test runs is hidden from real users.
 - **TEST-7: One entry point.** Project scripts are the only entry point, and setup works on a fresh clone.
 
-## 6. Design and code principles
+## 7. Architecture
 
 - **CODE-1: Tuning in config.** Tunable values live in config files, overridable by environment variables.
-- **CODE-2: Separation of concerns.** Split the system into focused modules with clear boundaries, so a change doesn't ripple. Keep coupling low (no reliance on another module's internals) and cohesion high (related work stays together). Reusable systems are a pure core plus adapters.
-- **CODE-3: One engine, many UIs.** With more than one UI, the engine and the commands (what users can do) are shared. Each UI defines only presentation and input bindings, so all UIs have the same features.
-- **CODE-4: KISS (Keep It Simple, Stupid).** Pick the simplest solution that solves the problem, with the fewest dependencies. A beginner can read it. Complexity slows debugging and onboarding.
-- **CODE-5: YAGNI (You Aren't Gonna Need It).** No features or abstractions for hypothetical needs. Add them when a real requirement appears.
-- **CODE-6: SOLID.** Classes and modules follow Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation and Dependency Inversion.
-- **CODE-7: Fail fast.** Reject bad input, invalid state and bad configuration early and loudly, before bad data spreads.
-
-## 7. Delivery
-
-- **DEL-1: Iterate incrementally.** Ship small, working slices and validate each early. No big-bang builds.
-- **DEL-2: Design for change.** Assume requirements, load and team will change. Decide on evidence and trade-offs, not dogma.
+- **CODE-2: Pure core.** Reusable systems are a pure core plus adapters (P-4, P-5).
+- **CODE-3: One engine, many UIs.** With more than one UI, the engine and the commands (what users can do) are shared. Each UI defines only presentation and input bindings, so all UIs have the same features (P-3, P-4).
 
 ## 8. UI
 
