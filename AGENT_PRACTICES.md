@@ -89,6 +89,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 - **ARCH-1: Config.** Tunable values live in config files, overridable by environment variables. Complex projects may add database overrides for runtime settings and feature flags.
 - **ARCH-2: MVP (Model-View-Presenter).** Extends P-4: Separation of concerns. With more than one UI, the model and the commands (what users can do) are shared. Each UI provides only its view and input bindings, so all UIs keep the same features.
+- **ARCH-3: Modules.** A feature or system that is reusable and well defined on its own gets its own module. Extends P-3: DRY, P-4: Separation of concerns, P-5: Low coupling, high cohesion and P-9: Design for change.
 
 ## 9. UI
 
