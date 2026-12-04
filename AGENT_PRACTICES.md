@@ -31,12 +31,12 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 
 Follow these well-known principles by their standard definitions. They apply to code, docs, systems and process. Extensions add to a definition and never replace it.
 
-- **P-1: KISS.** Extension: fewest dependencies, readable by a beginner.
-- **P-2: YAGNI.**
-- **P-3: DRY.** Extension: applies to docs and steering files too. Don't abstract code that is only similar by coincidence.
+- **P-1: KISS (Keep It Simple, Stupid).** Extension: fewest dependencies, readable by a beginner.
+- **P-2: YAGNI (You Aren't Gonna Need It).**
+- **P-3: DRY (Don't Repeat Yourself).** Extension: applies to docs and steering files too. Don't abstract code that is only similar by coincidence.
 - **P-4: Separation of concerns.** Extension: reusable systems are a pure core plus adapters.
 - **P-5: Low coupling, high cohesion.**
-- **P-6: SOLID.**
+- **P-6: SOLID (Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion).**
 - **P-7: Fail fast.**
 - **P-8: Iterative and incremental development.**
 - **P-9: Design for change.** Extension: decide on evidence and real trade-offs, not dogma.
