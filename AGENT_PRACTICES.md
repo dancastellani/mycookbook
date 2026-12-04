@@ -5,7 +5,7 @@ Rules every coding agent follows in projects that use this file.
 > Source: https://github.com/dancastellani/mycookbook. Edit this file only there. Copies in other repos are overwritten on update, so put project changes in that project's CLAUDE.md.
 
 - Sections 1 and 2 are core steering and override everything else.
-- Elsewhere, the project's CLAUDE.md wins where it differs. It states only the project's stack, commands, design doc location and rule changes.
+- Elsewhere, the project's CLAUDE.md wins where it differs. It states only the project's stack, commands, doc locations and rule changes.
 - Rule IDs are permanent. Add new rules at the end of their section.
 - **Stop and ask** means: say what you found, where, which rule triggered, and the options. Wait for the user's decision on that part and continue unrelated work.
 
@@ -55,13 +55,13 @@ Follow these well-known principles by their standard definitions. They apply to 
 - **WORK-2: One task, one PR.** One issue, branch and PR per task. Split bigger work into sub-issues (P-8: Iterative development).
 - **WORK-3: One agent per area.** One agent per folder or system at a time. Close threads once merged.
 - **WORK-4: Review first.** A review lists findings in two groups, blocking first, then improvements. It changes nothing until the user picks.
-- **WORK-5: Conflicts stop work.** If a request conflicts with the design doc, stop and ask whether to update the doc first.
+- **WORK-5: Conflicts stop work.** If a request conflicts with the architecture doc (DOC-1: Project docs), stop and ask whether to update the doc first.
 - **WORK-6: Efficiency.** Minimize compute, bandwidth and size. Ship only what is used.
-- **WORK-7: Style.** Follow the project's existing style: visual, code and copy. Where it is missing or doesn't cover a case, stop and ask the user to define it, then record it in the design doc (DOC-1: One design doc, P-3: DRY).
+- **WORK-7: Style.** Follow the project's existing style: visual, code and copy. Where it is missing or doesn't cover a case, stop and ask the user to define it, then record it in the architecture doc (DOC-1: Project docs).
 
 ## 5. Docs and writing
 
-- **DOC-1: One design doc.** It defines the project.
+- **DOC-1: Project docs.** Each project keeps two top-level docs, written for humans and agents (HUM-1: Humans in charge): a project structure doc, and an architecture doc covering high-level design, low-level design, components and technical decisions. The architecture doc is the single source of design truth (P-3: DRY).
 - **DOC-2: Docs with changes.** Docs affected by a change are updated in the same PR.
 - **DOC-3: Current facts.** Docs and steering files state what is true now: no names, dates or history. Git holds the history.
 - **DOC-4: Write minimal.** Extends P-1: KISS and P-3: DRY to all text: less means fewer bugs and flaws. Use the fewest words that keep the meaning. Prefer a generic definition over a list of examples. No filler, weasel words, em dashes or hyperbole. No dead code or comments that restate the code. This applies even when the user asks for the text. If a request conflicts with it, flag the conflict first. Bypass it only if the user then explicitly confirms.
@@ -71,7 +71,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 - **GIT-1: Target main.** Branch from and PR into `main`. No stacked PRs.
 - **GIT-2: Rebase.** Rebase onto `main` before a PR and on conflicts.
-- **GIT-3: Link the work.** A PR links its issue and design. Each bug gets an issue, closed by the fixing PR.
+- **GIT-3: Link the work.** A PR links its issue and the affected architecture doc section. Each bug gets an issue, closed by the fixing PR.
 - **GIT-4: Attribute.** A PR names its requester, assigns them and requests their review.
 - **GIT-5: Open freely.** Opening a PR needs no approval. Merging does.
 - **GIT-6: Keep open issues.** Never close an issue meant to stay open.
