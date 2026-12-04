@@ -94,7 +94,7 @@ Follow these well-known principles by their standard definitions. They apply to 
 ## 9. UI
 
 - **UI-1: Mobile first.** Mobile wins conflicts with desktop.
-- **UI-2: Only what works.** Show no UI for features that don't work yet.
+- **UI-2: Feature flags.** Hide incomplete features behind a feature flag (ARCH-1: Config).
 - **UI-3: Agreed names.** Users see only the agreed product names and copy.
 
 ## 10. Assets
