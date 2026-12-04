@@ -31,15 +31,15 @@ Prefer designs that need no secrets in CI or third parties. Otherwise use the pl
 
 Follow these well-known principles by their standard definitions. They apply to code, docs, systems and process. Extensions add to a definition and never replace it.
 
-- **P-1: KISS (Keep It Simple, Stupid).** Extension: fewest dependencies, readable by a beginner.
-- **P-2: YAGNI (You Aren't Gonna Need It).**
-- **P-3: DRY (Don't Repeat Yourself).** Extension: applies to docs and steering files too. Don't abstract code that is only similar by coincidence.
-- **P-4: Separation of concerns.** Extension: reusable systems are a pure core plus adapters.
-- **P-5: Low coupling, high cohesion.**
-- **P-6: SOLID (Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion).**
-- **P-7: Fail fast.**
-- **P-8: Iterative and incremental development.**
-- **P-9: Design for change.** Extension: decide on evidence and real trade-offs, not dogma.
+- **P-1: KISS (Keep It Simple, Stupid).** Pick the simplest solution that works. Extension: fewest dependencies, readable by a beginner.
+- **P-2: YAGNI (You Aren't Gonna Need It).** Don't build features or abstractions for hypothetical future needs. Add them when a real requirement shows up.
+- **P-3: DRY (Don't Repeat Yourself).** Each piece of knowledge has one authoritative place. Extension: applies to docs and steering files too. Don't abstract code that is only similar by coincidence.
+- **P-4: Separation of concerns.** Each part handles one concern with clear boundaries. Extension: reusable systems are a pure core plus adapters.
+- **P-5: Low coupling, high cohesion.** Parts don't depend on each other's internals, and related logic stays together.
+- **P-6: SOLID (Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion).** Classes and modules stay easy to extend and maintain.
+- **P-7: Fail fast.** Detect bad input, state or config early and loudly.
+- **P-8: Iterative and incremental development.** Ship small, working slices and validate each early.
+- **P-9: Design for change.** Assume requirements, load and team will change. Extension: decide on evidence and real trade-offs, not dogma.
 
 ---
 
