@@ -83,10 +83,11 @@ Follow these well-known principles by their standard definitions. They apply to 
 - **TEST-2: Quiet by default.** Output shows only failures. Each project has a full-report command.
 - **TEST-3: UI screenshots.** UI PRs include screenshots of changed screens, also posted in the conversation.
 - **TEST-4: Scenario specs.** Given/When/Then specs with stable IDs linked to issues, run in CI.
-- **TEST-5: Every variant.** Visual tests run in every theme or mode. A variant-specific bug gets a regression test.
+- **TEST-5: Every variant.** Visual tests run in every theme or mode.
 - **TEST-6: Hidden test data.** Data from test runs is hidden from real users.
 - **TEST-7: One entry point.** Project scripts are the only entry point, and setup works on a fresh clone.
 - **TEST-8: Adversarial review.** Before a PR is ready, a sub-agent tries to break the change. It gets no shared context beyond the commit reference (with git) and looks for bugs, missed requirements, security and rule violations, reported as in WORK-4: Review first. Required for security, data or public-interface changes and large diffs. Otherwise the author self-reviews against these rules.
+- **TEST-9: Regression test.** Every bug gets a regression test, committed with the fix. It fails on the code before the fix and passes only after it.
 
 ## 8. Architecture
 
