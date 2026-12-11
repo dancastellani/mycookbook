@@ -1,6 +1,6 @@
 # Agent Practices
 
-Rules every coding agent follows in projects that use this file.
+Rules every coding agent follows in private projects that use this file.
 
 > Source: https://github.com/dancastellani/mycookbook. Edit this file only there. Copies in other repos are overwritten on update, so put project changes in that project's CLAUDE.md.
 
@@ -121,5 +121,5 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 ## 13. Tenets
 
-- **TEN-1: Priorities.** Prioritize in order security, safety, UX, cost, stability, maintenance, scaling.
+- **TEN-1: Priorities.** Prioritize in order security, safety, cost, UX, stability, maintenance, scaling. Project tenets adjust to this order.
 - **TEN-2: Recommend.** When comparing options, recommend one, ranked by TEN-1: Priorities.
