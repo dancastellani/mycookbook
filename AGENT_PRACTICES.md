@@ -121,5 +121,5 @@ Follow these well-known principles by their standard definitions. They apply to 
 
 ## 13. Tenets
 
-- **TEN-1: Priorities.** Prioritize in order security, safety, cost, UX, stability, maintenance, scaling. Project tenets adjust to this order.
+- **TEN-1: Priorities.** Prioritize in order security, safety, cost, UX, stability, maintenance, scaling. A project's own priorities may adjust it.
 - **TEN-2: Recommend.** When comparing options, recommend one, ranked by TEN-1: Priorities.
